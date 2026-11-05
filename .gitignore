@@ -1,0 +1,13 @@
+build/
+data/
+*.lock
+*.tmp
+*.log
+.idea/
+.vscode/
+*.iml
+.DS_Store
+# Javadoc and the beta JAR are deliberately included for checkpoint review.
+
+# Generated documentation and QA assets
+docs/
