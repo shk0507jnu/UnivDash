@@ -17,6 +17,6 @@ public final class TaskRepository {
     Task find(String id){return state.tasks().stream().filter(t->t.id().equals(id)).findFirst().orElseThrow(()->new IllegalArgumentException("일정이 없습니다."));}
     void requireCategory(String id){if(state.categories().stream().noneMatch(c->c.id().equals(id)))throw new IllegalArgumentException("분류를 선택하세요.");}
     /** Auxiliary local removal/subscription cancellation, separate from the seven report use cases. */
-    synchronized void deleteTask(String id)throws IOException{Task task=find(id);if(!task.shareCode().isEmpty()&&!task.subscriber())throw new IllegalArgumentException("공유 작성자의 일정 삭제는 베타에서 지원하지 않습니다.");
+    synchronized void deleteTask(String id)throws IOException{Task task=find(id);if(!task.shareCode().isEmpty()&&!task.subscriber())throw new IllegalArgumentException("공유 중인 작성자 일정은 삭제할 수 없습니다. 참여자는 구독을 해제할 수 있습니다.");
         commit(new State(state.categories(),state.tasks().stream().filter(t->!t.id().equals(id)).toList()));}
 }

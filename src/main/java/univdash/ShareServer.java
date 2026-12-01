@@ -10,7 +10,7 @@ import java.util.*;
 import java.util.concurrent.*;
 import static univdash.Models.*;
 
-/** Small persistent beta sharing server; bind to loopback unless explicitly configured otherwise. */
+/** Persistent sharing server; bind to loopback unless explicitly configured otherwise. */
 public final class ShareServer implements AutoCloseable {
     private final HttpServer server;
     private final ExecutorService executor=Executors.newFixedThreadPool(4);

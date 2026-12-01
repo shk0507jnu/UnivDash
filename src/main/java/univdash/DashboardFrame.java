@@ -34,11 +34,11 @@ public final class DashboardFrame extends JFrame {
 
     /** Construct the dashboard using a loaded profile. Call on the EDT. */
     public DashboardFrame(TaskService service,String server) {
-        super("UnivDash · 대학생 일정 관리 · Beta "+AppInfo.version());this.service=service;
+        super("UnivDash · 대학생 일정 관리 · "+AppInfo.version());this.service=service;
         setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);setMinimumSize(new Dimension(1050,720));setSize(1240,850);
         JPanel root=new JPanel(new BorderLayout(16,16));root.setBorder(new EmptyBorder(20,22,14,22));setContentPane(root);
         JPanel header=new JPanel(new BorderLayout());JLabel brand=new JLabel("UnivDash");brand.setFont(brand.getFont().deriveFont(Font.BOLD,28));brand.setForeground(BLUE);
-        header.add(brand,BorderLayout.WEST);header.add(new JLabel("BETA "+AppInfo.version()+"  /  과제 · 시험 · 프로젝트"),BorderLayout.EAST);root.add(header,BorderLayout.NORTH);
+        header.add(brand,BorderLayout.WEST);header.add(new JLabel("버전 "+AppInfo.version()+"  /  과제 · 시험 · 프로젝트"),BorderLayout.EAST);root.add(header,BorderLayout.NORTH);
         JPanel sidebar=new JPanel(new BorderLayout(8,12));sidebar.setPreferredSize(new Dimension(185,400));sidebar.add(new JLabel("내 과목 / 프로젝트"),BorderLayout.NORTH);
         categoryList.setFixedCellHeight(40);categoryList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         categoryList.setCellRenderer(new DefaultListCellRenderer(){@Override public Component getListCellRendererComponent(JList<?> l,Object value,int index,boolean selected,boolean focus){

@@ -1,4 +1,4 @@
 @echo off
 cd /d "%~dp0"
-java -jar dist\UnivDash-0.4.3-beta.jar %*
+java -jar dist\UnivDash.jar %*
 if errorlevel 1 pause
